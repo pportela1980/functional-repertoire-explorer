@@ -2,14 +2,15 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { setTerritory, territoryId, type FunctionId, type TerritoryId } from './data/model';
 import { positionStore } from './components/ForceGraph';
 
-export type Tab = 'territory' | 'listening' | 'system' | 'relational' | 'repertoire' | 'portfolio';
+export type Tab = 'territory' | 'listening' | 'system' | 'relational' | 'repertoire' | 'investment' | 'compare';
 export const TABS: { id: Tab; label: string }[] = [
   { id: 'territory', label: 'Territory' },
   { id: 'listening', label: 'Listening' },
   { id: 'system', label: 'System dynamics' },
   { id: 'relational', label: 'Relational network' },
   { id: 'repertoire', label: 'Functional repertoire' },
-  { id: 'portfolio', label: 'Portfolio' },
+  { id: 'investment', label: 'Investment scenarios' },
+  { id: 'compare', label: 'Compare portfolios' },
 ];
 
 export type SelType = 'initiative' | 'actor' | 'programme' | 'episode' | 'function' | 'edge' | 'variable' | 'causal' | 'listening' | 'excerpt' | 'progress' | 'cluster' | 'config' | 'matrix';
@@ -33,7 +34,8 @@ const parseHash = (): Partial<AppState> => {
   const [tab, q] = h.split('?');
   const p = new URLSearchParams(q || '');
   const out: Partial<AppState> = {};
-  if (tab && ['territory', 'listening', 'system', 'relational', 'repertoire', 'portfolio'].includes(tab)) out.tab = tab as Tab;
+  if (tab === 'portfolio') out.tab = 'investment'; // preserve old bookmarks
+  else if (tab && TABS.some(t => t.id === tab)) out.tab = tab as Tab;
   out.territory = p.get('t') === 'urdaibai' ? 'urdaibai' : 'necocli'; // Necoclí is the default for links without a territory
   const fn = p.get('fn');
   if (fn && ['mobilisation', 'knowledge', 'coordination', 'support', 'all'].includes(fn)) out.fn = fn as AppState['fn'];
@@ -41,6 +43,7 @@ const parseHash = (): Partial<AppState> => {
   if (p.get('region') === 'all') out.region = 'all';
   const sel = p.get('sel');
   if (sel) { const i = sel.indexOf('~'); if (i > 0) out.selection = { type: sel.slice(0, i) as SelType, id: sel.slice(i + 1) }; }
+  if (out.tab === 'investment' || out.tab === 'compare') { out.fn = 'all'; out.scopeInitiative = null; out.selection = null; }
   return out;
 };
 
@@ -64,6 +67,7 @@ export function StateProvider({ children }: { children: ReactNode }) {
     set: (p) => setS((o) => ({ ...o, ...p })),
     select: (sel) => setS((o) => ({ ...o, selection: sel })),
     go: (tab, p) => setS((o) => {
+      if (tab === 'investment' || tab === 'compare') return { ...o, ...p, tab, fn: 'all', scopeInitiative: null, selection: null };
       // keep entity selections across tabs; drop view-specific ones (edges, groups, system-map items)
       const keep = o.selection && ['initiative', 'actor', 'programme', 'episode', 'function', 'listening', 'excerpt', 'progress'].includes(o.selection.type);
       return { ...o, selection: keep ? o.selection : null, ...p, tab };

@@ -1,0 +1,105 @@
+{
+  "engineVersion": "3.2.0",
+  "modelId": "necocli-illustrative-v1",
+  "budgetUsd": 1000000,
+  "equation": "configurations",
+  "fundingEndMonth": 18,
+  "followUpMonth": 30,
+  "portfolios": [
+    {
+      "id": "training",
+      "employment": {
+        "fundingStartMonth": 1,
+        "fundingEndMonth": 18,
+        "fundingMonths": 18,
+        "followUpMonths": 12,
+        "followUpMonth": 30,
+        "averageAdditionalEmployment": 7.469141923860363,
+        "averageEmployment": 10.858468587549323,
+        "additionalFTEMonthsDuringFunding": 134.44455462948653,
+        "employmentAtFundingEnd": 13.270480296692238,
+        "additionalEmploymentAtFundingEnd": 11.06500153535273,
+        "followUpAvailable": true,
+        "employmentAfterFunding": 11.111395330081764,
+        "additionalEmploymentAfterFunding": 9.729314389678276,
+        "employmentRetainedRatio": 0.8373016712026135
+      }
+    },
+    {
+      "id": "projects",
+      "employment": {
+        "fundingStartMonth": 1,
+        "fundingEndMonth": 18,
+        "fundingMonths": 18,
+        "followUpMonths": 12,
+        "followUpMonth": 30,
+        "averageAdditionalEmployment": 10.864258300025735,
+        "averageEmployment": 14.253584963714694,
+        "additionalFTEMonthsDuringFunding": 195.55664940046324,
+        "employmentAtFundingEnd": 19.57311707635129,
+        "additionalEmploymentAtFundingEnd": 17.36763831501178,
+        "followUpAvailable": true,
+        "employmentAfterFunding": 17.074325444743668,
+        "additionalEmploymentAfterFunding": 15.69224450434018,
+        "employmentRetainedRatio": 0.872335529294579
+      }
+    },
+    {
+      "id": "infrastructure",
+      "employment": {
+        "fundingStartMonth": 1,
+        "fundingEndMonth": 18,
+        "fundingMonths": 18,
+        "followUpMonths": 12,
+        "followUpMonth": 30,
+        "averageAdditionalEmployment": 36.21268707708825,
+        "averageEmployment": 39.60201374077721,
+        "additionalFTEMonthsDuringFunding": 651.8283673875885,
+        "employmentAtFundingEnd": 53.47603117857401,
+        "additionalEmploymentAtFundingEnd": 51.270552417234505,
+        "followUpAvailable": true,
+        "employmentAfterFunding": 49.17437667106682,
+        "additionalEmploymentAfterFunding": 47.79229573066333,
+        "employmentRetainedRatio": 0.9195592041387185
+      }
+    },
+    {
+      "id": "operating",
+      "employment": {
+        "fundingStartMonth": 1,
+        "fundingEndMonth": 18,
+        "fundingMonths": 18,
+        "followUpMonths": 12,
+        "followUpMonth": 30,
+        "averageAdditionalEmployment": 18.521477564155358,
+        "averageEmployment": 21.910804227844313,
+        "additionalFTEMonthsDuringFunding": 333.38659615479645,
+        "employmentAtFundingEnd": 36.69134242376874,
+        "additionalEmploymentAtFundingEnd": 34.48586366242923,
+        "followUpAvailable": true,
+        "employmentAfterFunding": 43.450144825450955,
+        "additionalEmploymentAfterFunding": 42.068063885047465,
+        "employmentRetainedRatio": 1.1842070078445495
+      }
+    },
+    {
+      "id": "articulated",
+      "employment": {
+        "fundingStartMonth": 1,
+        "fundingEndMonth": 18,
+        "fundingMonths": 18,
+        "followUpMonths": 12,
+        "followUpMonth": 30,
+        "averageAdditionalEmployment": 41.111264187165304,
+        "averageEmployment": 44.50059085085425,
+        "additionalFTEMonthsDuringFunding": 740.0027553689755,
+        "employmentAtFundingEnd": 55.42959613757585,
+        "additionalEmploymentAtFundingEnd": 53.22411737623634,
+        "followUpAvailable": true,
+        "employmentAfterFunding": 50.344314658905,
+        "additionalEmploymentAfterFunding": 48.96223371850151,
+        "employmentRetainedRatio": 0.9082569271107583
+      }
+    }
+  ]
+}

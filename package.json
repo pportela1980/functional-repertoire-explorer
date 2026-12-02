@@ -6,12 +6,13 @@
   "scripts": {
     "data": "node scripts/build-data.mjs && node scripts/build-urdaibai.mjs",
     "check:data": "node scripts/check-data.mjs && node scripts/check-urdaibai.mjs",
-    "dev": "npm run data && vite",
+    "dev": "vite",
     "build": "npm run data && npm run check:data && tsc --noEmit -p . && vite build",
     "preview": "vite preview",
     "build:pages": "tsc --noEmit -p . && vite build",
     "build:single": "npm run data && vite build -c vite.single.config.ts",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "test:investment": "node --test scripts/test-investment.mjs"
   },
   "dependencies": {
     "d3-drag": "^3.0.0",

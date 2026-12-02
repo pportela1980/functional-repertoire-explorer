@@ -1,0 +1,11 @@
+{
+  "origin": "Relational Investment Lab \u2014 Necocl\u00ed",
+  "engineVersion": "3.2.0",
+  "originRevision": "5df9014f728359ad2aaf2f24648085e4a5c8d207",
+  "files": {
+    "engine.js": "d9df7f96a40063a4dd054e9ff51c2970e6b50feeb3bf79f48f22fee87e587400",
+    "response-models.js": "b6b8b6decc59514713b70d2439c80a20e8530ca3debd6606aa2ad8c419cb717d",
+    "employment-outcomes.js": "2f04548ded332d5389e2ebb20b81f63f2de697d7a110a7eeb508de7fc2d80057"
+  },
+  "note": "The numerical engine files are copied byte for byte. The lean adapter fixes one equation and schedule through model-config.json."
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-02",
+  "sourceBase": "653553475a46ffe074b38cb9158c1dfa7751eef3",
+  "engineVersion": "3.2.0",
+  "numericalTests": 8,
+  "browserChecks": [
+    {
+      "check": "overspending disables calculation",
+      "passed": true
+    },
+    {
+      "check": "saved portfolio survives reload",
+      "passed": true
+    },
+    {
+      "check": "other-budget portfolio excluded from comparison",
+      "passed": true
+    },
+    {
+      "check": "Urdaibai does not receive Necocl\u00ed numerical assumptions",
+      "passed": true
+    },
+    {
+      "check": "zero budget reproduces reference",
+      "passed": true
+    },
+    {
+      "check": "play advances to the last month",
+      "passed": true
+    },
+    {
+      "check": "month 30 shows post-funding employment",
+      "passed": true
+    },
+    {
+      "check": "empty comparison has a clear prompt",
+      "passed": true
+    },
+    {
+      "check": "export contains complete settings and exact input budget",
+      "passed": true
+    }
+  ],
+  "documentaryCountsObserved": {
+    "mobilisation": 6,
+    "knowledge": 9,
+    "coordination": 9,
+    "support": 1
+  },
+  "productionDeployment": false
+}

@@ -7,7 +7,9 @@ import Listening from './views/Listening';
 import SystemMap from './views/SystemMap';
 import Relational from './views/Relational';
 import Repertoire from './views/Repertoire';
-import Portfolio from './views/Portfolio';
+import InvestmentScenarios from './views/InvestmentScenarios';
+import ComparePortfolios from './views/ComparePortfolios';
+import { InvestmentProvider } from './investment/state';
 
 
 function Method({ onClose }: { onClose: () => void }) {
@@ -34,8 +36,9 @@ function Method({ onClose }: { onClose: () => void }) {
         <li><span className="prov prov-functional_interpretation">Functional interpretation</span> Analytical readings of an episode through a function. Editable in <code>content/</code>.</li>
         <li><span className="prov prov-analyst_synthesis">Analyst synthesis</span> Groupings of configurations and the system-dynamics map.</li>
       </ul>
-      <h4>What this version does not do</h4>
-      <p>No predictions, scenarios, simulations, recommendations or scores of the collective. Counts in the portfolio matrix are numbers of curated episodes. The centrality menu in the relational view computes standard network measures on source associations; they describe position in the records, not influence or collaboration, and are not used in any functional reading. Source interconnections are associations, never causal claims or measured ties; programme co-membership is shown as shared affiliation, not cooperation. {territoryId === 'necocli' ? 'Episode–organization links are initiative-level associations and do not assert attendance.' : 'Episode participants are those named in the evidence; organiser and inferred roles are marked; no individual is named.'} {unresolvedInterconnections.length} interconnections with a single known endpoint are retained in the data and not drawn. No people are invented; personal names in individual perception responses and participant lists in listening records are not displayed. {territory.comparisonNote ?? 'The two territories use different sources and sampling; they are not ranked against each other.'}</p>
+      <h4>Documentary reading and investment hypotheses</h4>
+      <p>The first five views organise documentary records and interpretations. Tabs 6 and 7 add an illustrative, deterministic investment model for Necoclí, with a separate synthetic numerical profile and economic assumptions. Episode counts are never converted automatically into capacity scores. No numerical investment model has been configured for Urdaibai.</p>
+      <p>The centrality menu describes position in source associations, not influence or collaboration. Source interconnections are associations, never causal claims or measured ties; programme co-membership is shown as shared affiliation, not cooperation. {territoryId === 'necocli' ? 'Episode–organization links are initiative-level associations and do not assert attendance.' : 'Episode participants are those named in the evidence; organiser and inferred roles are marked; no individual is named.'} {unresolvedInterconnections.length} interconnections with a single known endpoint are retained in the data and not drawn. No people are invented; personal names in individual perception responses and participant lists in listening records are not displayed. {territory.comparisonNote ?? 'The two territories use different sources and sampling; they are not ranked against each other.'}</p>
       <p className="muted small">Data notes: see DATA-NOTES.md in the repository.</p>
     </div>
   );
@@ -45,6 +48,7 @@ function Shell() {
   const { tab, go, scopeInitiative, set, fn, selection, territory: tid, switchTerritory } = useApp();
   const [method, setMethod] = useState(false);
   const [panelCollapsed, setPanelCollapsed] = useState(false);
+  const investmentView = tab === 'investment' || tab === 'compare';
   useEffect(() => { if (selection && panelCollapsed && window.innerWidth < 980) setPanelCollapsed(false); }, [selection]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { document.title = `${TABS.find((t) => t.id === tab)?.label} · ${territory.name} · Functional repertoire`; }, [tab, tid]);
   return (
@@ -75,7 +79,7 @@ function Shell() {
               <button onClick={() => set({ scopeInitiative: null })} aria-label="Clear scope">×</button>
             </span>
           )}
-          {fn !== 'all' && tab !== 'repertoire' && tab !== 'portfolio' && tab !== 'relational' && (
+          {fn !== 'all' && tab !== 'repertoire' && !investmentView && tab !== 'relational' && (
             <span className="scope-chip" style={{ ['--fn' as string]: FUNCTION_COLORS[fn] }}>Function: <b>{functionById.get(fn)?.label}</b><button onClick={() => set({ fn: 'all' })} aria-label="Clear function">×</button></span>
           )}
           <button className="method-btn" onClick={() => setMethod(!method)} aria-expanded={method}>Method</button>
@@ -89,14 +93,15 @@ function Shell() {
           {tab === 'system' && <SystemMap />}
           {tab === 'relational' && <Relational />}
           {tab === 'repertoire' && <Repertoire />}
-          {tab === 'portfolio' && <Portfolio />}
+          {tab === 'investment' && <InvestmentScenarios />}
+          {tab === 'compare' && <ComparePortfolios />}
         </div>
-        <SidePanel collapsed={panelCollapsed} onToggle={() => setPanelCollapsed(!panelCollapsed)} />
+        {!investmentView && <SidePanel collapsed={panelCollapsed} onToggle={() => setPanelCollapsed(!panelCollapsed)} />}
       </main>
     </div>
   );
 }
 
 export default function App() {
-  return <StateProvider><Shell /></StateProvider>;
+  return <StateProvider><InvestmentProvider><Shell /></InvestmentProvider></StateProvider>;
 }

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "functional-repertoire-investment-model/1",
+  "id": "necocli-illustrative-v1",
+  "version": "1.0.0",
+  "engineVersion": "3.2.0",
+  "territoryId": "necocli",
+  "name": "Necoclí — illustrative investment model",
+  "status": "synthetic_hypothesis",
+  "source": {
+    "repository": "pportela1980/functional-repertoire-explorer",
+    "revision": "653553475a46ffe074b38cb9158c1dfa7751eef3",
+    "territoryId": "necocli",
+    "episodeIds": [
+      "ep-milk",
+      "ep-fund",
+      "ep-purchases",
+      "ep-routes",
+      "ep-vitrina",
+      "ep-sabores",
+      "ep-buyers",
+      "ep-mesa",
+      "ep-tourism-table",
+      "ep-lab"
+    ],
+    "meaning": "Documentary episodes provide context; no counts-to-capacity conversion is performed."
+  },
+  "currency": "USD",
+  "defaultBudgetUsd": 1000000,
+  "maxBudgetUsd": 1000000,
+  "chartMaxFTE": 60,
+  "settings": {
+    "profile": {
+      "capacities": {
+        "mobilisation": 0.6,
+        "knowledge": 0.7,
+        "coordination": 0.3,
+        "support": 0.2
+      },
+      "links": {
+        "mobilisation|knowledge": 0.6,
+        "mobilisation|coordination": 0.45,
+        "mobilisation|support": 0.35,
+        "knowledge|coordination": 0.5,
+        "knowledge|support": 0.3,
+        "coordination|support": 0.4
+      },
+      "notes": {
+        "mobilisation": "Synthetic starting assumption; the reading includes pooling resources and convening, but does not measure capacity.",
+        "knowledge": "Synthetic starting assumption; technical, cultural and market knowledge appears in the reading, including unresolved gaps.",
+        "coordination": "Synthetic starting assumption; several episodes describe articulation needs. The episode count is not a coordination score.",
+        "support": "Synthetic starting assumption; one curated episode is read through mutual support. Sparse documentation does not establish low real-world capacity."
+      }
+    },
+    "economy": {
+      "potentialRevenue": 150000,
+      "margin": 0.3,
+      "jobCost": 800,
+      "initialJobs": 8,
+      "initialDelivery": 0.6,
+      "hiringLag": 3,
+      "capacityDecay": 0.01,
+      "linkDecay": 0.008,
+      "deliveryDecay": 0.006,
+      "learningByDoing": 0.006
+    },
+    "horizon": 30,
+    "start": 0,
+    "duration": 18,
+    "scenario": "ordinary",
+    "interventions": [
+      {
+        "id": "projects",
+        "name": "Project delivery",
+        "description": "Finance initiative activities and the work of bringing people into action.",
+        "lag": 1,
+        "functionEffects": [
+          0.025,
+          0,
+          0.005,
+          0
+        ],
+        "linkEffects": [
+          0,
+          0.01,
+          0,
+          0,
+          0,
+          0
+        ],
+        "delivery": 0.09,
+        "retention": 0,
+        "episodes": [
+          "ep-purchases",
+          "ep-routes"
+        ],
+        "mechanism": "Develops mobilisation and productive delivery capacity; a small effect on mobilisation–coordination articulation."
+      },
+      {
+        "id": "operating",
+        "name": "General operating support",
+        "description": "Maintain teams, availability and organisational continuity.",
+        "lag": 0,
+        "functionEffects": [
+          0.008,
+          0.005,
+          0.008,
+          0.008
+        ],
+        "linkEffects": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "delivery": 0.015,
+        "retention": 0.7,
+        "episodes": [
+          "ep-vitrina",
+          "ep-milk"
+        ],
+        "mechanism": "Reduces functional and relational decay; small capacity development and delivery effects. This grant use is a fictional spending scenario, not an instruction to a real unrestricted grantee."
+      },
+      {
+        "id": "convening",
+        "name": "Coordination & working encounters",
+        "description": "Fund facilitation, shared decisions, meetings and sustained joint work.",
+        "lag": 2,
+        "functionEffects": [
+          0.005,
+          0.005,
+          0.06,
+          0
+        ],
+        "linkEffects": [
+          0.02,
+          0.06,
+          0.02,
+          0.06,
+          0.01,
+          0.03
+        ],
+        "delivery": 0,
+        "retention": 0,
+        "episodes": [
+          "ep-mesa",
+          "ep-buyers",
+          "ep-tourism-table"
+        ],
+        "mechanism": "Builds coordination and articulation between functions, with a two-month delay."
+      },
+      {
+        "id": "learning",
+        "name": "Learning & external expertise",
+        "description": "Training, peer exchange and specialist advice.",
+        "lag": 3,
+        "functionEffects": [
+          0,
+          0.07,
+          0.005,
+          0
+        ],
+        "linkEffects": [
+          0.035,
+          0,
+          0,
+          0.025,
+          0.01,
+          0
+        ],
+        "delivery": 0,
+        "retention": 0,
+        "episodes": [
+          "ep-milk",
+          "ep-lab",
+          "ep-sabores"
+        ],
+        "mechanism": "Builds knowledge recombination and its mobilisation/coordination connections, with a three-month delay."
+      },
+      {
+        "id": "participation",
+        "name": "Participation & mutual support",
+        "description": "Travel, care cover, paid participation time and practical assistance.",
+        "lag": 1,
+        "functionEffects": [
+          0.025,
+          0,
+          0.005,
+          0.075
+        ],
+        "linkEffects": [
+          0,
+          0,
+          0.055,
+          0,
+          0.02,
+          0.055
+        ],
+        "delivery": 0,
+        "retention": 0,
+        "episodes": [
+          "ep-fund"
+        ],
+        "mechanism": "Builds mutual support, mobilisation and support connections. The investment effect is a modeller hypothesis, not an effect measured in the fund episode."
+      },
+      {
+        "id": "infrastructure",
+        "name": "Shared infrastructure",
+        "description": "Equipment, working spaces and shared operating tools.",
+        "lag": 2,
+        "functionEffects": [
+          0.008,
+          0.003,
+          0.008,
+          0.005
+        ],
+        "linkEffects": [
+          0,
+          0.012,
+          0,
+          0.012,
+          0,
+          0.012
+        ],
+        "delivery": 0.11,
+        "retention": 0,
+        "episodes": [
+          "ep-fund",
+          "ep-vitrina",
+          "ep-routes"
+        ],
+        "mechanism": "Builds material delivery capacity and, more modestly, shared working conditions."
+      }
+    ],
+    "responseModel": {
+      "id": "configurations",
+      "cesRho": -4,
+      "configurationReinforcement": 0.8,
+      "configurationDecay": 0.04,
+      "configurations": [
+        {
+          "id": "joint-production",
+          "label": "Joint production and market access",
+          "weight": 0.45,
+          "initialActivation": 0.25,
+          "requirements": {
+            "mobilisation": 0.5,
+            "knowledge": 0.4,
+            "coordination": 0.6,
+            "support": 0.35
+          }
+        },
+        {
+          "id": "shared-learning",
+          "label": "Shared learning into practice",
+          "weight": 0.3,
+          "initialActivation": 0.2,
+          "requirements": {
+            "mobilisation": 0.35,
+            "knowledge": 0.7,
+            "coordination": 0.5,
+            "support": 0.45
+          }
+        },
+        {
+          "id": "sustained-participation",
+          "label": "Sustained participation",
+          "weight": 0.25,
+          "initialActivation": 0.3,
+          "requirements": {
+            "mobilisation": 0.4,
+            "knowledge": 0.3,
+            "coordination": 0.45,
+            "support": 0.65
+          }
+        }
+      ]
+    }
+  }
+}

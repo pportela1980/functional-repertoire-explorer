@@ -1,0 +1,72 @@
+[
+  {
+    "id": "training",
+    "name": "Training only",
+    "color": "#8dd5ee",
+    "description": "Learning and external expertise receive the whole budget.",
+    "weights": {
+      "projects": 0.0,
+      "operating": 0.0,
+      "convening": 0.0,
+      "learning": 1.0,
+      "participation": 0.0,
+      "infrastructure": 0.0
+    }
+  },
+  {
+    "id": "projects",
+    "name": "Projects only",
+    "color": "#f2b56b",
+    "description": "Initiative delivery receives the whole budget.",
+    "weights": {
+      "projects": 1.0,
+      "operating": 0.0,
+      "convening": 0.0,
+      "learning": 0.0,
+      "participation": 0.0,
+      "infrastructure": 0.0
+    }
+  },
+  {
+    "id": "infrastructure",
+    "name": "Shared infrastructure",
+    "color": "#b8a4ff",
+    "description": "Shared spaces, equipment and working tools receive the whole budget.",
+    "weights": {
+      "projects": 0.0,
+      "operating": 0.0,
+      "convening": 0.0,
+      "learning": 0.0,
+      "participation": 0.0,
+      "infrastructure": 1.0
+    }
+  },
+  {
+    "id": "operating",
+    "name": "Operating continuity",
+    "color": "#ee9fc6",
+    "description": "Continuity of teams and organisations receives the whole budget.",
+    "weights": {
+      "projects": 0.0,
+      "operating": 1.0,
+      "convening": 0.0,
+      "learning": 0.0,
+      "participation": 0.0,
+      "infrastructure": 0.0
+    }
+  },
+  {
+    "id": "articulated",
+    "name": "Articulated mix",
+    "color": "#9cedd8",
+    "description": "Delivery, continuity, coordination, learning and participation are financed together.",
+    "weights": {
+      "projects": 0.15,
+      "operating": 0.15,
+      "convening": 0.2,
+      "learning": 0.1,
+      "participation": 0.2,
+      "infrastructure": 0.2
+    }
+  }
+]
